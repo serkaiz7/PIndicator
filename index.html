@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PI/USDT Quantitative Forecast Dashboard | PIndicator</title>
+  <meta name="description" content="Automated Pi Network (PI/USDT) quantitative technical analysis and multi-timeframe hypothesis dashboard." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-alt: #161f30;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .override-group {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 4px 3px 8px;
+      gap: 6px;
+    }
+
+    .override-group label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .override-group input {
+      width: 86px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 7px;
+      outline: none;
+    }
+
+    .override-group input:focus {
+      border-color: var(--cyan);
+    }
+
+    button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: #1e293b;
+      border-color: #475569;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #0891b2;
+      border-color: #06b6d4;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0e7490;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    /* Status banner */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .dot.warn { background: var(--amber); }
+    .dot.override { background: var(--cyan); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .neu { color: var(--blue); }
+    .warn-text { color: var(--amber); }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-green { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: var(--red); }
+    .badge-blue { background: rgba(59, 130, 246, 0.16); color: var(--blue); }
+    .badge-cyan { background: rgba(34, 211, 238, 0.16); color: var(--cyan); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+
+    /* Chart Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-alt);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 0;
+      border-top: 2px solid var(--cyan);
+    }
+
+    .swatch.dashed-green { border-top: 2px dashed var(--green); }
+    .swatch.dashed-blue { border-top: 2px dashed var(--blue); }
+    .swatch.dashed-red { border-top: 2px dashed var(--red); }
+    .swatch.dotted-sr { border-top: 2px dotted var(--amber); }
+
+    .chart-wrap {
+      position: relative;
+      height: 390px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .chart-wrap { height: 310px; }
+    }
+
+    /* Brief & Technical Panel */
+    .brief-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brief-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .disclaimer-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .brief-summary {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .scenarios-grid { grid-template-columns: 1fr; }
+    }
+
+    .scenario-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .scenario-card.bull { border-top-color: var(--green); }
+    .scenario-card.base { border-top-color: var(--blue); }
+    .scenario-card.bear { border-top-color: var(--red); }
+
+    .scenario-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .scenario-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .scenario-target {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .scenario-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+
+    .sub-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .sub-box h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .levels-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      font-size: 12px;
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+      font-family: var(--font-mono);
+    }
+
+    .level-row:last-child { border-bottom: none; }
+
+    .invalidation-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .milestone-row {
+      display: none;
+      margin-bottom: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .milestone-row.visible {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .milestone-row.visible { grid-template-columns: 1fr; }
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">π</div>
+        <div>
+          <h1>PI/USDT Quantitative Forecast Dashboard</h1>
+          <p>Automated daily OKX spot sync &bull; Technical Hypothesis Engine</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="override-group">
+          <label for="overrideInput">What-If Price ($)</label>
+          <input id="overrideInput" type="number" step="0.0001" min="0.0001" placeholder="0.0480" aria-label="Manual Price Override" />
+          <button id="applyOverrideBtn" type="button">Apply</button>
+          <button id="resetOverrideBtn" type="button" class="btn-ghost" title="Reset to synced price">Reset</button>
+        </div>
+        <button id="syncLiveBtn" type="button" class="btn-primary">Sync Live Price</button>
+      </div>
+    </header>
+
+    <div class="status-strip">
+      <div class="status-pill">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">Loading market snapshot...</span>
+      </div>
+      <div id="trendBiasText">Trend Bias: —</div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key Market Indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Latest PI Price</div>
+        <div id="kpiPrice" class="kpi-value">—</div>
+        <div id="kpiPriceSub" class="kpi-sub">Source: —</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">24h Change</div>
+        <div id="kpiChange" class="kpi-value">—</div>
+        <div id="kpiRange24h" class="kpi-sub">24h Range: —</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">14D RSI Status</div>
+        <div id="kpiRsi" class="kpi-value">—</div>
+        <div id="kpiRsiSub" class="kpi-sub">Momentum: —</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Last Auto-Sync (UTC)</div>
+        <div id="kpiSync" class="kpi-value" style="font-size: 14px; padding-top: 4px;">—</div>
+        <div id="kpiCandles" class="kpi-sub">Daily Candles: —</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Active Target Range</div>
+        <div id="kpiTargetRange" class="kpi-value" style="font-size: 16px; padding-top: 2px;">—</div>
+        <div id="kpiHorizon" class="kpi-sub">Horizon: Days (7D)</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Interactive Forecast Chart">
+      <div class="chart-header">
+        <div class="tabs" role="tablist" aria-label="Timeframe Selector">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tf="days" type="button">Days (7D)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tf="weeks" type="button">Weeks (4W)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tf="months" type="button">Months (6M / 1Y)</button>
+        </div>
+
+        <div class="legend-inline">
+          <span class="legend-item"><span class="swatch"></span>Historical</span>
+          <span class="legend-item"><span class="swatch dashed-green"></span>Bullish</span>
+          <span class="legend-item"><span class="swatch dashed-blue"></span>Base</span>
+          <span class="legend-item"><span class="swatch dashed-red"></span>Bearish</span>
+          <span class="legend-item"><span class="swatch dotted-sr"></span>S/R Zones</span>
+          <button id="toggleSrBtn" type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11px;">Hide S/R</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="piChart" aria-label="PI/USDT Historical and Hypothesis Line Graph"></canvas>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Trader Hypothesis Brief">
+      <div class="brief-header">
+        <h2 id="briefHeadline">Trader's Hypothesis Brief</h2>
+        <span class="disclaimer-pill">Technical Hypothesis (Not Financial Advice)</span>
+      </div>
+
+      <p id="briefSummary" class="brief-summary">Loading technical rationale...</p>
+
+      <div id="milestoneRow" class="milestone-row"></div>
+
+      <div class="scenarios-grid">
+        <div class="scenario-card bull">
+          <div class="scenario-top">
+            <span class="scenario-title pos">Bullish Hypothesis</span>
+            <span id="bullTarget" class="scenario-target pos">—</span>
+          </div>
+          <p id="bullDesc" class="scenario-desc">—</p>
+        </div>
+
+        <div class="scenario-card base">
+          <div class="scenario-top">
+            <span class="scenario-title neu">Base / Neutral</span>
+            <span id="baseTarget" class="scenario-target neu">—</span>
+          </div>
+          <p id="baseDesc" class="scenario-desc">—</p>
+        </div>
+
+        <div class="scenario-card bear">
+          <div class="scenario-top">
+            <span class="scenario-title neg">Bearish Hypothesis</span>
+            <span id="bearTarget" class="scenario-target neg">—</span>
+          </div>
+          <p id="bearDesc" class="scenario-desc">—</p>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="sub-box">
+          <h3>Key Support &amp; Resistance Levels</h3>
+          <div id="levelsList" class="levels-list"></div>
+        </div>
+
+        <div class="sub-box">
+          <h3>Quantitative Indicators &amp; Invalidation</h3>
+          <div id="indicatorList" class="levels-list"></div>
+          <div id="invalidationNote" class="invalidation-note">—</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      PIndicator &bull; Zero-backend static dashboard powered by GitHub Actions &amp; Chart.js &bull; All projections are quantitative technical hypotheses, not financial advice.
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const OKX_TICKER_URL = 'https://www.okx.com/api/v5/market/ticker?instId=PI-USDT';
+      const CG_PRICE_URL = 'https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=usd&include_24hr_change=true';
+
+      let baseData = null;
+      let activeData = null;
+      let activeTf = 'days';
+      let showSR = true;
+      let isOverride = false;
+      let chartInstance = null;
+
+      const el = (id) => document.getElementById(id);
+      const fmtPrice = (v) => `$${Number(v).toFixed(4)}`;
+      const fmtPct = (v) => `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`;
+
+      function roundPrice(v) {
+        return Number(Math.max(0.0001, v).toFixed(4));
+      }
+
+      function setStatus(text, mode = 'ok') {
+        el('statusText').textContent = text;
+        const dot = el('statusDot');
+        dot.className = 'dot' + (mode === 'warn' ? ' warn' : mode === 'override' ? ' override' : '');
+      }
+
+      function formatUtcShort(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+      }
+
+      /**
+       * Re-project all 3 timeframes directly from a live or overridden price
+       * so the dashed prediction lines always branch seamlessly from latestPrice.
+       */
+      function recomputeFromPrice(sourceData, newPrice, newChange24h, sourceLabel) {
+        const cloned = JSON.parse(JSON.stringify(sourceData));
+        const oldPrice = cloned.latestPrice || newPrice;
+        const ratio = oldPrice > 0 ? newPrice / oldPrice : 1;
+
+        cloned.latestPrice = roundPrice(newPrice);
+        if (typeof newChange24h === 'number' && Number.isFinite(newChange24h)) {
+          cloned.change24hPct = Number(newChange24h.toFixed(2));
+        }
+        cloned.dataSource = sourceLabel;
+
+        const dailyVol = Math.max(0.02, Math.min(0.105, (cloned.volatilityDailyPct || 4.1) / 100));
+        const rsi14 = cloned.rsi14 || 50;
+        const ema50 = cloned.ema50 || newPrice;
+        const rsiBias = rsi14 < 35 ? 1.12 : rsi14 > 68 ? 0.88 : 1.0;
+        const trendRatio = ema50 > 0 ? (newPrice - ema50) / ema50 : 0;
+        const emaPull = Math.max(-0.08, Math.min(0.08, -trendRatio * 0.35));
+
+        const s1 = cloned.supportLevels?.[0]?.price ?? newPrice * 0.965;
+        const s2 = cloned.supportLevels?.[1]?.price ?? newPrice * 0.92;
+        const r1 = cloned.resistanceLevels?.[0]?.price ?? newPrice * 1.15;
+        const r2 = cloned.resistanceLevels?.[1]?.price ?? newPrice * 1.35;
+        const r3 = cloned.resistanceLevels?.[2]?.price ?? newPrice * 1.85;
+
+        const buildCurve = (anchor, target, points, curvature, waveAmp) => {
+          const n = points.length;
+          return points.map((pt, idx) => {
+            const t = (idx + 1) / n;
+            const progress = Math.pow(t, curvature);
+            const wave = Math.sin(t * Math.PI) * waveAmp * anchor;
+            return { date: pt.date, price: roundPrice(anchor + (target - anchor) * progress + wave) };
+          });
+        };
+
+        // Update final historical point in every timeframe to match the new anchor price
+        for (const key of ['days', 'weeks', 'months']) {
+          const hist = cloned.timeframes[key].historical;
+          if (hist.length) {
+            hist[hist.length - 1].price = cloned.latestPrice;
+          }
+        }
+
+        // Days (7D)
+        const dVol = newPrice * dailyVol * Math.sqrt(7);
+        const dBull = Math.max(newPrice * 1.07, Math.min(Math.max(r1 * 1.02, newPrice * 1.12), newPrice + dVol * 1.35 * rsiBias));
+        const dBase = newPrice * (1 + emaPull * 0.25 + (rsi14 < 35 ? 0.015 : -0.005));
+        const dBear = Math.min(newPrice * 0.93, Math.max(Math.min(s2 * 0.93, newPrice * 0.85), newPrice - dVol * 1.25));
+        cloned.timeframes.days.bullish = buildCurve(newPrice, dBull, cloned.timeframes.days.bullish, 0.88, 0.008);
+        cloned.timeframes.days.base = buildCurve(newPrice, dBase, cloned.timeframes.days.base, 1.0, 0.006);
+        cloned.timeframes.days.bearish = buildCurve(newPrice, dBear, cloned.timeframes.days.bearish, 0.92, -0.006);
+        cloned.timeframes.days.targetRange = {
+          low: cloned.timeframes.days.bearish[cloned.timeframes.days.bearish.length - 1].price,
+          high: cloned.timeframes.days.bullish[cloned.timeframes.days.bullish.length - 1].price,
+        };
+
+        // Weeks (4W)
+        const wVol = newPrice * dailyVol * Math.sqrt(28);
+        const wBull = Math.max(newPrice * 1.15, Math.min(Math.max(r2 * 1.04, newPrice * 1.35), newPrice + wVol * 1.45 * rsiBias));
+        const wBase = newPrice * (1 + emaPull * 0.55 + 0.02);
+        const wBear = Math.min(newPrice * 0.86, Math.max(newPrice * 0.72, newPrice - wVol * 1.15));
+        cloned.timeframes.weeks.bullish = buildCurve(newPrice, wBull, cloned.timeframes.weeks.bullish, 0.9, 0.015);
+        cloned.timeframes.weeks.base = buildCurve(newPrice, wBase, cloned.timeframes.weeks.base, 1.05, 0.012);
+        cloned.timeframes.weeks.bearish = buildCurve(newPrice, wBear, cloned.timeframes.weeks.bearish, 0.95, -0.012);
+        cloned.timeframes.weeks.targetRange = {
+          low: cloned.timeframes.weeks.bearish[cloned.timeframes.weeks.bearish.length - 1].price,
+          high: cloned.timeframes.weeks.bullish[cloned.timeframes.weeks.bullish.length - 1].price,
+        };
+
+        // Months (6M / 1Y)
+        const mBull = Math.max(r3 * (ratio > 1.15 ? ratio : 1), newPrice * (1.85 * rsiBias));
+        const mBase = Math.max(newPrice * 1.12, newPrice * (1.16 + emaPull * 0.5));
+        const mBear = Math.max(0.005, Math.min(newPrice * 0.68, newPrice * 0.62));
+        cloned.timeframes.months.bullish = buildCurve(newPrice, mBull, cloned.timeframes.months.bullish, 0.85, 0.045);
+        cloned.timeframes.months.base = buildCurve(newPrice, mBase, cloned.timeframes.months.base, 0.95, 0.025);
+        cloned.timeframes.months.bearish = buildCurve(newPrice, mBear, cloned.timeframes.months.bearish, 0.82, -0.025);
+        cloned.timeframes.months.milestone6m = {
+          date: cloned.timeframes.months.base[5].date,
+          bullish: cloned.timeframes.months.bullish[5].price,
+          base: cloned.timeframes.months.base[5].price,
+          bearish: cloned.timeframes.months.bearish[5].price,
+        };
+        cloned.timeframes.months.milestone1y = {
+          date: cloned.timeframes.months.base[11].date,
+          bullish: cloned.timeframes.months.bullish[11].price,
+          base: cloned.timeframes.months.base[11].price,
+          bearish: cloned.timeframes.months.bearish[11].price,
+        };
+        cloned.timeframes.months.targetRange = {
+          low: cloned.timeframes.months.bearish[11].price,
+          high: cloned.timeframes.months.bullish[11].price,
+        };
+
+        return cloned;
+      }
+
+      /**
+       * Lightweight custom Chart.js plugin:
+       * 1) Draws dotted horizontal Support & Resistance lines within visible Y range
+       * 2) Draws a highlighted Latest Price pill badge above the anchor point
+       */
+      const overlayPlugin = {
+        id: 'piOverlayPlugin',
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea, scales } = chart;
+          if (!chartArea || !scales?.y || !activeData) return;
+          const yScale = scales.y;
+
+          ctx.save();
+
+          // 1. Dotted Support & Resistance reference lines
+          if (showSR) {
+            const levels = [
+              ...(activeData.supportLevels || []).map((l) => ({ ...l, color: 'rgba(34, 197, 94, 0.55)', textBg: 'rgba(20, 83, 45, 0.82)', textColor: '#86efac' })),
+              ...(activeData.resistanceLevels || []).map((l) => ({ ...l, color: 'rgba(245, 158, 11, 0.55)', textBg: 'rgba(120, 53, 15, 0.82)', textColor: '#fde68a' })),
+            ];
+
+            for (const lvl of levels) {
+              const y = yScale.getPixelForValue(lvl.price);
+              if (y < chartArea.top + 8 || y > chartArea.bottom - 8) continue;
+
+              ctx.beginPath();
+              ctx.setLineDash([2, 4]);
+              ctx.lineWidth = 1.2;
+              ctx.strokeStyle = lvl.color;
+              ctx.moveTo(chartArea.left, y);
+              ctx.lineTo(chartArea.right, y);
+              ctx.stroke();
+
+              // Compact right-edge price tag
+              const shortTag = `${lvl.label.split(' ')[0]} ${fmtPrice(lvl.price)}`;
+              ctx.setLineDash([]);
+              ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+              const w = ctx.measureText(shortTag).width + 10;
+              const h = 16;
+              const x = chartArea.right - w - 4;
+              ctx.fillStyle = lvl.textBg;
+              ctx.fillRect(x, y - h / 2, w, h);
+              ctx.fillStyle = lvl.textColor;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(shortTag, x + 5, y);
+            }
+          }
+
+          // 2. Highlighted Latest Price badge at the junction between historical & forecast
+          const histMeta = chart.getDatasetMeta(0);
+          const histData = chart.data.datasets[0]?.data || [];
+          let anchorIdx = -1;
+          for (let i = histData.length - 1; i >= 0; i--) {
+            if (histData[i] !== null && histData[i] !== undefined) {
+              anchorIdx = i;
+              break;
+            }
+          }
+          if (anchorIdx >= 0 && histMeta?.data?.[anchorIdx]) {
+            const pt = histMeta.data[anchorIdx];
+            const label = `LIVE ${fmtPrice(activeData.latestPrice)}`;
+            ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const padX = 7;
+            const boxW = ctx.measureText(label).width + padX * 2;
+            const boxH = 20;
+            let bx = pt.x - boxW / 2;
+            if (bx < chartArea.left + 4) bx = chartArea.left + 4;
+            if (bx + boxW > chartArea.right - 4) bx = chartArea.right - boxW - 4;
+            const by = Math.max(chartArea.top + 4, pt.y - boxH - 10);
+
+            ctx.fillStyle = '#0891b2';
+            ctx.strokeStyle = '#22d3ee';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, boxW, boxH, 5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, bx + boxW / 2, by + boxH / 2);
+          }
+
+          ctx.restore();
+        },
+      };
+
+      function renderKpis() {
+        const d = activeData;
+        const tf = d.timeframes[activeTf];
+
+        el('kpiPrice').textContent = fmtPrice(d.latestPrice);
+        const srcBadge = isOverride
+          ? '<span class="badge badge-cyan">Override</span>'
+          : `<span class="badge badge-blue">${String(d.dataSource || 'cached').toUpperCase()}</span>`;
+        el('kpiPriceSub').innerHTML = `Source: ${srcBadge}`;
+
+        const ch = el('kpiChange');
+        ch.textContent = fmtPct(d.change24hPct);
+        ch.className = 'kpi-value ' + (d.change24hPct >= 0 ? 'pos' : 'neg');
+        el('kpiRange24h').textContent = `24h: ${fmtPrice(d.low24h || d.latestPrice)} – ${fmtPrice(d.high24h || d.latestPrice)}`;
+
+        el('kpiRsi').textContent = Number(d.rsi14).toFixed(2);
+        const rsiBadgeClass = d.rsi14 < 30 ? 'badge-green' : d.rsi14 > 70 ? 'badge-red' : 'badge-amber';
+        el('kpiRsiSub').innerHTML = `Status: <span class="badge ${rsiBadgeClass}">${d.rsiStatus}</span>`;
+
+        el('kpiSync').textContent = formatUtcShort(d.lastUpdatedUtc);
+        el('kpiCandles').textContent = `Analyzed: ${d.candlesAnalyzed || d.historicalCandles?.length || 0}D candles`;
+
+        el('kpiTargetRange').textContent = `${fmtPrice(tf.targetRange.low)} – ${fmtPrice(tf.targetRange.high)}`;
+        el('kpiHorizon').textContent = `Horizon: ${tf.label}`;
+
+        el('trendBiasText').textContent = `Trend Bias: ${d.trendBias}`;
+      }
+
+      function renderBrief() {
+        const d = activeData;
+        const tf = d.timeframes[activeTf];
+        const brief = d.traderBriefs[activeTf];
+        const anchor = d.latestPrice;
+
+        el('briefHeadline').textContent = brief.headline;
+        el('briefSummary').textContent = brief.summary;
+
+        const bullEnd = tf.bullish[tf.bullish.length - 1].price;
+        const baseEnd = tf.base[tf.base.length - 1].price;
+        const bearEnd = tf.bearish[tf.bearish.length - 1].price;
+
+        const pctFromAnchor = (p) => fmtPct(((p - anchor) / anchor) * 100);
+
+        el('bullTarget').textContent = `${fmtPrice(bullEnd)} (${pctFromAnchor(bullEnd)})`;
+        el('baseTarget').textContent = `${fmtPrice(baseEnd)} (${pctFromAnchor(baseEnd)})`;
+        el('bearTarget').textContent = `${fmtPrice(bearEnd)} (${pctFromAnchor(bearEnd)})`;
+
+        el('bullDesc').textContent = brief.bullishCase;
+        el('baseDesc').textContent = brief.baseCase;
+        el('bearDesc').textContent = brief.bearishCase;
+
+        // 6M & 1Y milestones only on Months tab
+        const milestoneRow = el('milestoneRow');
+        if (activeTf === 'months' && tf.milestone6m && tf.milestone1y) {
+          milestoneRow.className = 'milestone-row visible';
+          milestoneRow.innerHTML = `
+            <div>
+              <strong style="color:#e2e8f0">6-Month Milestone (${tf.milestone6m.date}):</strong>
+              <span class="pos">Bull ${fmtPrice(tf.milestone6m.bullish)}</span> &bull;
+              <span class="neu">Base ${fmtPrice(tf.milestone6m.base)}</span> &bull;
+              <span class="neg">Bear ${fmtPrice(tf.milestone6m.bearish)}</span>
+            </div>
+            <div>
+              <strong style="color:#e2e8f0">1-Year Milestone (${tf.milestone1y.date}):</strong>
+              <span class="pos">Bull ${fmtPrice(tf.milestone1y.bullish)}</span> &bull;
+              <span class="neu">Base ${fmtPrice(tf.milestone1y.base)}</span> &bull;
+              <span class="neg">Bear ${fmtPrice(tf.milestone1y.bearish)}</span>
+            </div>
+          `;
+        } else {
+          milestoneRow.className = 'milestone-row';
+          milestoneRow.innerHTML = '';
+        }
+
+        // Support & Resistance list
+        const allLevels = [
+          ...(d.resistanceLevels || []).slice().reverse().map((l) => ({ ...l, cls: 'warn-text' })),
+          ...(d.supportLevels || []).map((l) => ({ ...l, cls: 'pos' })),
+        ];
+        el('levelsList').innerHTML = allLevels
+          .map((lvl) => {
+            const dist = pctFromAnchor(lvl.price);
+            return `<div class="level-row"><span class="${lvl.cls}">${lvl.label}</span><span>${fmtPrice(lvl.price)} <small style="color:var(--text-muted)">(${dist})</small></span></div>`;
+          })
+          .join('');
+
+        // Indicators list
+        el('indicatorList').innerHTML = `
+          <div class="level-row"><span>50D EMA</span><span>${fmtPrice(d.ema50)}</span></div>
+          <div class="level-row"><span>200D EMA${d.ema200Partial ? '*' : ''}</span><span>${fmtPrice(d.ema200)}</span></div>
+          <div class="level-row"><span>Daily Volatility</span><span>${Number(d.volatilityDailyPct || 0).toFixed(2)}%</span></div>
+          <div class="level-row"><span>14D RSI</span><span>${Number(d.rsi14).toFixed(2)} (${d.rsiStatus})</span></div>
+        `;
+
+        el('invalidationNote').textContent = `Key Invalidation: ${brief.keyInvalidation}${d.ema200Partial ? ' (*200D EMA computed on available candle history.)' : ''}`;
+      }
+
+      function renderChart() {
+        if (typeof Chart === 'undefined' || !activeData) return;
+
+        const tf = activeData.timeframes[activeTf];
+        const hist = tf.historical;
+        const futureDates = tf.base.map((p) => p.date);
+        const labels = [...hist.map((p) => p.date), ...futureDates];
+
+        const anchorIndex = hist.length - 1;
+        const anchorPrice = hist[anchorIndex].price;
+        const nullPadBefore = Array(anchorIndex).fill(null);
+        const nullPadAfter = Array(futureDates.length).fill(null);
+
+        const histSeries = [...hist.map((p) => p.price), ...nullPadAfter];
+        const bullSeries = [...nullPadBefore, anchorPrice, ...tf.bullish.map((p) => p.price)];
+        const baseSeries = [...nullPadBefore, anchorPrice, ...tf.base.map((p) => p.price)];
+        const bearSeries = [...nullPadBefore, anchorPrice, ...tf.bearish.map((p) => p.price)];
+
+        // Highlight only the latest price dot on the historical series
+        const pointRadii = histSeries.map((_, idx) => (idx === anchorIndex ? 6 : 0));
+        const pointHoverRadii = histSeries.map((_, idx) => (idx === anchorIndex ? 8 : 4));
+
+        // Cleanly destroy existing chart instance to prevent memory leaks
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+
+        const ctx = el('piChart').getContext('2d');
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Historical Price',
+                data: histSeries,
+                borderColor: '#22d3ee',
+                backgroundColor: 'rgba(34, 211, 238, 0.08)',
+                borderWidth: 2.4,
+                tension: 0.22,
+                fill: true,
+                pointRadius: pointRadii,
+                pointHoverRadius: pointHoverRadii,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#22d3ee',
+                pointBorderWidth: 2.5,
+                spanGaps: false,
+              },
+              {
+                label: 'Bullish Hypothesis',
+                data: bullSeries,
+                borderColor: '#22c55e',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                tension: 0.25,
+                fill: false,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#22c55e',
+              },
+              {
+                label: 'Base / Neutral',
+                data: baseSeries,
+                borderColor: '#3b82f6',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                tension: 0.25,
+                fill: false,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#3b82f6',
+              },
+              {
+                label: 'Bearish Hypothesis',
+                data: bearSeries,
+                borderColor: '#ef4444',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                tension: 0.25,
+                fill: false,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#ef4444',
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+            animation: { duration: 200 },
+            interaction: { mode: 'index', intersect: false },
+            layout: { padding: { top: 26, right: 12, bottom: 4, left: 4 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
+                borderColor: '#334155',
+                borderWidth: 1,
+                titleColor: '#f8fafc',
+                bodyColor: '#e2e8f0',
+                padding: 10,
+                displayColors: true,
+                callbacks: {
+                  title(items) {
+                    if (!items.length) return '';
+                    const idx = items[0].dataIndex;
+                    const tag = idx === anchorIndex ? ' (Latest)' : idx > anchorIndex ? ' (Projected)' : ' (Historical)';
+                    return `${items[0].label}${tag}`;
+                  },
+                  label(item) {
+                    const val = item.parsed?.y;
+                    if (val === null || val === undefined) return null;
+                    const pct = ((val - anchorPrice) / anchorPrice) * 100;
+                    return ` ${item.dataset.label}: ${fmtPrice(val)} (${fmtPct(pct)} vs Latest)`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(30, 41, 59, 0.55)' },
+                ticks: {
+                  color: '#94a3b8',
+                  maxRotation: 0,
+                  autoSkip: true,
+                  maxTicksLimit: 9,
+                  font: { size: 11, family: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
+                },
+              },
+              y: {
+                position: 'right',
+                grid: { color: 'rgba(30, 41, 59, 0.55)' },
+                ticks: {
+                  color: '#94a3b8',
+                  font: { size: 11, family: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
+                  callback: (v) => `$${Number(v).toFixed(4)}`,
+                },
+              },
+            },
+          },
+          plugins: [overlayPlugin],
+        });
+      }
+
+      function renderAll() {
+        if (!activeData) return;
+        renderKpis();
+        renderChart();
+        renderBrief();
+      }
+
+      async function loadSnapshot() {
+        try {
+          const res = await fetch(`./data/pi_market_data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          baseData = await res.json();
+          activeData = JSON.parse(JSON.stringify(baseData));
+          isOverride = false;
+          el('overrideInput').placeholder = Number(baseData.latestPrice).toFixed(4);
+          setStatus(`Synced daily snapshot (${String(baseData.dataSource).toUpperCase()})`, 'ok');
+          renderAll();
+        } catch (err) {
+          console.error('Failed to load pi_market_data.json:', err);
+          setStatus(`Failed to load ./data/pi_market_data.json (${err.message})`, 'warn');
+        }
+      }
+
+      async function syncLivePrice() {
+        if (!baseData) return;
+        const btn = el('syncLiveBtn');
+        btn.disabled = true;
+        btn.textContent = 'Syncing...';
+        setStatus('Fetching live PI/USDT quote from OKX...', 'ok');
+
+        try {
+          const res = await fetch(OKX_TICKER_URL);
+          if (!res.ok) throw new Error(`OKX HTTP ${res.status}`);
+          const json = await res.json();
+          const t = json?.data?.[0];
+          const livePrice = Number(t?.last);
+          const open24h = Number(t?.open24h);
+          if (!Number.isFinite(livePrice) || livePrice <= 0) throw new Error('Invalid OKX quote');
+          const ch24 = open24h > 0 ? ((livePrice - open24h) / open24h) * 100 : baseData.change24hPct;
+
+          isOverride = false;
+          el('overrideInput').value = '';
+          activeData = recomputeFromPrice(baseData, livePrice, ch24, 'okx-live');
+          activeData.lastUpdatedUtc = new Date().toISOString();
+          setStatus(`Live OKX price synced: ${fmtPrice(livePrice)}`, 'ok');
+          renderAll();
+        } catch (okxErr) {
+          // Graceful fallback to CoinGecko
+          try {
+            const cgRes = await fetch(CG_PRICE_URL);
+            if (!cgRes.ok) throw new Error(`CoinGecko HTTP ${cgRes.status}`);
+            const cgJson = await cgRes.json();
+            const livePrice = Number(cgJson?.['pi-network']?.usd);
+            const ch24 = Number(cgJson?.['pi-network']?.usd_24h_change ?? baseData.change24hPct);
+            if (!Number.isFinite(livePrice) || livePrice <= 0) throw new Error('Invalid CoinGecko quote');
+
+            isOverride = false;
+            el('overrideInput').value = '';
+            activeData = recomputeFromPrice(baseData, livePrice, ch24, 'coingecko-live');
+            activeData.lastUpdatedUtc = new Date().toISOString();
+            setStatus(`Live CoinGecko price synced: ${fmtPrice(livePrice)}`, 'ok');
+            renderAll();
+          } catch (cgErr) {
+            setStatus('Live browser fetch unavailable (CORS/network) — using daily GitHub snapshot', 'warn');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sync Live Price';
+        }
+      }
+
+      function applyManualOverride() {
+        if (!baseData) return;
+        const val = Number(el('overrideInput').value);
+        if (!Number.isFinite(val) || val <= 0) {
+          setStatus('Enter a valid positive price for What-If override.', 'warn');
+          return;
+        }
+        isOverride = true;
+        activeData = recomputeFromPrice(baseData, val, baseData.change24hPct, 'manual-override');
+        setStatus(`What-If Override Active: ${fmtPrice(val)} (hypotheses re-anchored)`, 'override');
+        renderAll();
+      }
+
+      function resetOverride() {
+        if (!baseData) return;
+        isOverride = false;
+        el('overrideInput').value = '';
+        activeData = JSON.parse(JSON.stringify(baseData));
+        setStatus(`Reset to synced snapshot (${fmtPrice(baseData.latestPrice)})`, 'ok');
+        renderAll();
+      }
+
+      // Wire UI Events
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          activeTf = btn.dataset.tf;
+          renderAll();
+        });
+      });
+
+      el('syncLiveBtn').addEventListener('click', syncLivePrice);
+      el('applyOverrideBtn').addEventListener('click', applyManualOverride);
+      el('resetOverrideBtn').addEventListener('click', resetOverride);
+      el('overrideInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') applyManualOverride();
+      });
+
+      el('toggleSrBtn').addEventListener('click', () => {
+        showSR = !showSR;
+        el('toggleSrBtn').textContent = showSR ? 'Hide S/R' : 'Show S/R';
+        if (chartInstance) chartInstance.update('none');
+      });
+
+      window.addEventListener('beforeunload', () => {
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', loadSnapshot);
+    })();
+  </script>
+</body>
+</html>
