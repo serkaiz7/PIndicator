@@ -355,6 +355,124 @@
       .chart-wrap { height: 310px; }
     }
 
+    /* Candlestick & Toggleable Indicators */
+    .indicator-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ind-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ind-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .ind-chip.active {
+      color: var(--text);
+      background: var(--surface-alt);
+      border-color: var(--chip-color, var(--cyan));
+    }
+
+    .ind-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--chip-color, var(--cyan));
+      opacity: 0.35;
+    }
+
+    .ind-chip.active .ind-dot {
+      opacity: 1;
+    }
+
+    .action-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .action-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .action-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .action-card.signal-buy { border-left-color: var(--green); }
+    .action-card.signal-sell { border-left-color: var(--red); }
+    .action-card.signal-wait { border-left-color: var(--amber); }
+    .action-card.zone-buy { border-left-color: var(--green); }
+    .action-card.zone-sell { border-left-color: var(--amber); }
+    .action-card.zone-stop { border-left-color: var(--red); }
+
+    .action-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .action-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .action-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .candle-wrap {
+      position: relative;
+      height: 360px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .candle-wrap { height: 290px; }
+    }
+
+    .rsi-wrap {
+      display: none;
+      position: relative;
+      height: 115px;
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .rsi-wrap.visible {
+      display: block;
+    }
+
     /* Brief & Technical Panel */
     .brief-header {
       display: flex;
@@ -599,6 +717,76 @@
       </div>
     </section>
 
+    <section class="panel" aria-label="Candlestick Chart and Toggleable Indicators">
+      <div class="chart-header">
+        <div>
+          <h2 style="font-size: 15px; font-weight: 700;">Daily Candlestick &amp; Buy-In / Sell-Out Signals</h2>
+          <p style="font-size: 11px; color: var(--text-muted);">Toggle technical overlays and entry/exit zones on or off &bull; Hypothesis signals only</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Candlestick Range">
+          <button class="tab-btn candle-range-btn" data-range="30" type="button">30D</button>
+          <button class="tab-btn candle-range-btn active" data-range="60" type="button">60D</button>
+          <button class="tab-btn candle-range-btn" data-range="100" type="button">All</button>
+        </div>
+      </div>
+
+      <div class="indicator-toggles" role="group" aria-label="Toggle Technical Indicators">
+        <button class="ind-chip active" type="button" data-ind="signals" style="--chip-color: #22c55e;">
+          <span class="ind-dot"></span>Buy / Sell Signals
+        </button>
+        <button class="ind-chip active" type="button" data-ind="zones" style="--chip-color: #10b981;">
+          <span class="ind-dot"></span>Buy-In &amp; Sell-Out Zones
+        </button>
+        <button class="ind-chip active" type="button" data-ind="ema921" style="--chip-color: #f59e0b;">
+          <span class="ind-dot"></span>EMA 9 / 21
+        </button>
+        <button class="ind-chip" type="button" data-ind="ema50" style="--chip-color: #38bdf8;">
+          <span class="ind-dot"></span>EMA 50
+        </button>
+        <button class="ind-chip" type="button" data-ind="bb" style="--chip-color: #94a3b8;">
+          <span class="ind-dot"></span>Bollinger (20, 2)
+        </button>
+        <button class="ind-chip active" type="button" data-ind="volume" style="--chip-color: #6366f1;">
+          <span class="ind-dot"></span>Volume
+        </button>
+        <button class="ind-chip" type="button" data-ind="rsiPane" style="--chip-color: #a855f7;">
+          <span class="ind-dot"></span>RSI-14 Pane
+        </button>
+      </div>
+
+      <div id="actionStrip" class="action-strip" aria-label="Buy-In and Sell-Out Action Levels">
+        <div id="actionSignalCard" class="action-card signal-wait">
+          <div class="action-label">Current Signal Bias</div>
+          <div id="actionSignalVal" class="action-val">—</div>
+          <div id="actionSignalSub" class="action-sub">—</div>
+        </div>
+        <div class="action-card zone-buy">
+          <div class="action-label">Buy-In Zone (Accumulate)</div>
+          <div id="actionBuyVal" class="action-val pos">—</div>
+          <div id="actionBuySub" class="action-sub">—</div>
+        </div>
+        <div class="action-card zone-sell">
+          <div class="action-label">Sell-Out Targets (Take Profit)</div>
+          <div id="actionSellVal" class="action-val warn-text">—</div>
+          <div id="actionSellSub" class="action-sub">—</div>
+        </div>
+        <div class="action-card zone-stop">
+          <div class="action-label">Stop-Loss / Risk Cut</div>
+          <div id="actionStopVal" class="action-val neg">—</div>
+          <div id="actionStopSub" class="action-sub">—</div>
+        </div>
+      </div>
+
+      <div class="candle-wrap">
+        <canvas id="piCandleChart" aria-label="PI/USDT Daily Candlestick Chart with Buy and Sell Indicators"></canvas>
+      </div>
+
+      <div id="rsiWrap" class="rsi-wrap">
+        <canvas id="piRsiChart" aria-label="PI/USDT 14-Day RSI Sub-Chart"></canvas>
+      </div>
+    </section>
+
     <section class="panel" aria-label="Trader Hypothesis Brief">
       <div class="brief-header">
         <h2 id="briefHeadline">Trader's Hypothesis Brief</h2>
@@ -665,6 +853,18 @@
       let showSR = true;
       let isOverride = false;
       let chartInstance = null;
+      let candleRange = 60;
+      let candleChartInstance = null;
+      let rsiChartInstance = null;
+      const indicators = {
+        signals: true,
+        zones: true,
+        ema921: true,
+        ema50: false,
+        bb: false,
+        volume: true,
+        rsiPane: false,
+      };
 
       const el = (id) => document.getElementById(id);
       const fmtPrice = (v) => `$${Number(v).toFixed(4)}`;
@@ -731,6 +931,12 @@
           if (hist.length) {
             hist[hist.length - 1].price = cloned.latestPrice;
           }
+        }
+        if (Array.isArray(cloned.historicalCandles) && cloned.historicalCandles.length) {
+          const lastC = cloned.historicalCandles[cloned.historicalCandles.length - 1];
+          lastC.close = cloned.latestPrice;
+          lastC.high = roundPrice(Math.max(lastC.high, cloned.latestPrice));
+          lastC.low = roundPrice(Math.min(lastC.low, cloned.latestPrice));
         }
 
         // Days (7D)
@@ -1118,10 +1324,638 @@
         });
       }
 
+      function computeEmaSeries(values, period) {
+        const out = new Array(values.length).fill(null);
+        if (!values.length) return out;
+        const k = 2 / (period + 1);
+        let ema = values[0];
+        out[0] = roundPrice(ema);
+        for (let i = 1; i < values.length; i++) {
+          ema = values[i] * k + ema * (1 - k);
+          out[i] = roundPrice(ema);
+        }
+        return out;
+      }
+
+      function computeBollingerBands(values, period = 20, mult = 2) {
+        const upper = new Array(values.length).fill(null);
+        const mid = new Array(values.length).fill(null);
+        const lower = new Array(values.length).fill(null);
+        for (let i = period - 1; i < values.length; i++) {
+          let sum = 0;
+          for (let j = i - period + 1; j <= i; j++) sum += values[j];
+          const mean = sum / period;
+          let varSum = 0;
+          for (let j = i - period + 1; j <= i; j++) varSum += (values[j] - mean) ** 2;
+          const std = Math.sqrt(varSum / period);
+          mid[i] = roundPrice(mean);
+          upper[i] = roundPrice(mean + mult * std);
+          lower[i] = roundPrice(Math.max(0.0001, mean - mult * std));
+        }
+        return { upper, mid, lower };
+      }
+
+      function computeRsiSeries(closes, period = 14) {
+        const out = new Array(closes.length).fill(null);
+        if (closes.length <= period) return out;
+        let gainSum = 0;
+        let lossSum = 0;
+        for (let i = 1; i <= period; i++) {
+          const diff = closes[i] - closes[i - 1];
+          if (diff >= 0) gainSum += diff;
+          else lossSum += Math.abs(diff);
+        }
+        let avgGain = gainSum / period;
+        let avgLoss = lossSum / period;
+        out[period] = avgLoss === 0 ? 100 : Number((100 - 100 / (1 + avgGain / avgLoss)).toFixed(2));
+        for (let i = period + 1; i < closes.length; i++) {
+          const diff = closes[i] - closes[i - 1];
+          const gain = diff > 0 ? diff : 0;
+          const loss = diff < 0 ? Math.abs(diff) : 0;
+          avgGain = (avgGain * (period - 1) + gain) / period;
+          avgLoss = (avgLoss * (period - 1) + loss) / period;
+          out[i] = avgLoss === 0 ? 100 : Number((100 - 100 / (1 + avgGain / avgLoss)).toFixed(2));
+        }
+        return out;
+      }
+
+      /**
+       * Quantitative "Where to Buy In & Sell Out" Signal Engine
+       * Combines EMA 9/21 crossovers, RSI-14 extremes, Bollinger Band touches, and reversal candles.
+       */
+      function computeBuySellSignals(candles, ema9, ema21, bb, rsiSeries) {
+        const signals = new Array(candles.length).fill(null);
+        let lastSignalType = null;
+        let lastSignalIdx = -10;
+
+        for (let i = 2; i < candles.length; i++) {
+          const c = candles[i];
+          const prev = candles[i - 1];
+          const rsi = rsiSeries[i];
+          const prevRsi = rsiSeries[i - 1];
+          const bullCross = ema9[i - 1] <= ema21[i - 1] && ema9[i] > ema21[i];
+          const bearCross = ema9[i - 1] >= ema21[i - 1] && ema9[i] < ema21[i];
+          const isBullCandle = c.close > c.open;
+          const isBearCandle = c.close < c.open;
+          const nearLowerBB = bb.lower[i] !== null && c.low <= bb.lower[i] * 1.012;
+          const nearUpperBB = bb.upper[i] !== null && c.high >= bb.upper[i] * 0.988;
+
+          const cooldownOk = i - lastSignalIdx >= 4;
+          let type = null;
+          let reason = '';
+
+          // BUY IN conditions
+          if (bullCross) {
+            type = 'BUY';
+            reason = 'EMA 9/21 Bullish Cross';
+          } else if (rsi !== null && rsi < 33 && (isBullCandle || (prevRsi !== null && rsi > prevRsi))) {
+            type = 'BUY';
+            reason = `Oversold RSI (${rsi.toFixed(1)}) Rebound`;
+          } else if (nearLowerBB && isBullCandle && c.close > prev.open) {
+            type = 'BUY';
+            reason = 'Lower Bollinger Reversal';
+          }
+
+          // SELL OUT conditions
+          if (!type) {
+            if (bearCross) {
+              type = 'SELL';
+              reason = 'EMA 9/21 Bearish Cross';
+            } else if (rsi !== null && rsi > 66 && (isBearCandle || (prevRsi !== null && rsi < prevRsi))) {
+              type = 'SELL';
+              reason = `Overbought RSI (${rsi.toFixed(1)}) Rejection`;
+            } else if (nearUpperBB && isBearCandle && c.close < prev.open) {
+              type = 'SELL';
+              reason = 'Upper Bollinger Rejection';
+            }
+          }
+
+          if (type && (cooldownOk || type !== lastSignalType)) {
+            if (type !== lastSignalType || i - lastSignalIdx >= 7) {
+              signals[i] = { type, reason, price: c.close };
+              lastSignalType = type;
+              lastSignalIdx = i;
+            }
+          }
+        }
+        return signals;
+      }
+
+      function renderTradeActionStrip(candles, signals, rsiSeries) {
+        const d = activeData;
+        const price = d.latestPrice;
+        const s1 = d.supportLevels?.[0]?.price ?? roundPrice(price * 0.965);
+        const s2 = d.supportLevels?.[1]?.price ?? roundPrice(price * 0.92);
+        const r1 = d.resistanceLevels?.[0]?.price ?? roundPrice(price * 1.15);
+        const r2 = d.resistanceLevels?.[1]?.price ?? roundPrice(price * 1.35);
+        const stopLoss = roundPrice(s2 * 0.965);
+        const latestRsi = rsiSeries[rsiSeries.length - 1] ?? d.rsi14 ?? 50;
+
+        // Find most recent historical Buy/Sell signal
+        let lastSig = null;
+        for (let i = signals.length - 1; i >= 0; i--) {
+          if (signals[i]) {
+            lastSig = { ...signals[i], date: candles[i].date };
+            break;
+          }
+        }
+
+        // Determine current actionable bias
+        const card = el('actionSignalCard');
+        let biasText = 'HOLD / WAIT';
+        let biasSub = lastSig ? `Last signal: ${lastSig.type} on ${lastSig.date}` : 'Mid-range consolidation';
+        let cardCls = 'action-card signal-wait';
+        let valCls = 'action-val warn-text';
+
+        if (price <= s1 * 1.03 || latestRsi < 32) {
+          biasText = 'BUY-IN ZONE';
+          biasSub = `RSI ${Number(latestRsi).toFixed(1)} near S1/S2 support`;
+          cardCls = 'action-card signal-buy';
+          valCls = 'action-val pos';
+        } else if (price >= r1 * 0.97 || latestRsi > 68) {
+          biasText = 'SELL-OUT / TAKE PROFIT';
+          biasSub = `RSI ${Number(latestRsi).toFixed(1)} near R1 resistance`;
+          cardCls = 'action-card signal-sell';
+          valCls = 'action-val neg';
+        }
+
+        card.className = cardCls;
+        el('actionSignalVal').className = valCls;
+        el('actionSignalVal').textContent = biasText;
+        el('actionSignalSub').textContent = biasSub;
+
+        const buyDistPct = ((s1 - price) / price) * 100;
+        el('actionBuyVal').textContent = `${fmtPrice(s2)} – ${fmtPrice(s1)}`;
+        el('actionBuySub').textContent = price <= s1 * 1.03 ? 'Price currently inside/near buy zone' : `${fmtPct(buyDistPct)} to S1 entry`;
+
+        const tp1Pct = ((r1 - price) / price) * 100;
+        const tp2Pct = ((r2 - price) / price) * 100;
+        el('actionSellVal').textContent = `${fmtPrice(r1)} / ${fmtPrice(r2)}`;
+        el('actionSellSub').textContent = `TP1 ${fmtPct(tp1Pct)} • TP2 ${fmtPct(tp2Pct)}`;
+
+        const riskPct = ((stopLoss - price) / price) * 100;
+        const rr = price > stopLoss ? ((r1 - price) / (price - stopLoss)) : 0;
+        el('actionStopVal').textContent = `${fmtPrice(stopLoss)} (${fmtPct(riskPct)})`;
+        el('actionStopSub').textContent = rr > 0 ? `Est. R/R to TP1: 1 : ${rr.toFixed(2)}` : 'Below major S2 base';
+      }
+
+      function renderCandleSection() {
+        if (typeof Chart === 'undefined' || !activeData?.historicalCandles?.length) return;
+
+        const fullCandles = activeData.historicalCandles;
+        const fullCloses = fullCandles.map((c) => c.close);
+
+        // Compute indicators on full history first so moving averages & RSI are accurate
+        const fullEma9 = computeEmaSeries(fullCloses, 9);
+        const fullEma21 = computeEmaSeries(fullCloses, 21);
+        const fullEma50 = computeEmaSeries(fullCloses, 50);
+        const fullBB = computeBollingerBands(fullCloses, 20, 2);
+        const fullRsi = computeRsiSeries(fullCloses, 14);
+        const fullSignals = computeBuySellSignals(fullCandles, fullEma9, fullEma21, fullBB, fullRsi);
+
+        renderTradeActionStrip(fullCandles, fullSignals, fullRsi);
+
+        // Slice to selected visible range (30D / 60D / All)
+        const count = Math.min(candleRange, fullCandles.length);
+        const startIdx = fullCandles.length - count;
+        const candles = fullCandles.slice(startIdx);
+        const ema9 = fullEma9.slice(startIdx);
+        const ema21 = fullEma21.slice(startIdx);
+        const ema50 = fullEma50.slice(startIdx);
+        const bbUpper = fullBB.upper.slice(startIdx);
+        const bbLower = fullBB.lower.slice(startIdx);
+        const rsiSlice = fullRsi.slice(startIdx);
+        const signals = fullSignals.slice(startIdx);
+        const labels = candles.map((c) => c.date);
+
+        // Compute clean Y bounds including wicks + signal headroom
+        const lows = candles.map((c) => c.low);
+        const highs = candles.map((c) => c.high);
+        if (indicators.bb) {
+          bbLower.forEach((v) => { if (v !== null) lows.push(v); });
+          bbUpper.forEach((v) => { if (v !== null) highs.push(v); });
+        }
+        const minY = Math.min(...lows);
+        const maxY = Math.max(...highs);
+        const pad = Math.max((maxY - minY) * 0.14, minY * 0.03);
+        const suggestedMin = Math.max(0.0001, minY - pad * (indicators.volume ? 1.55 : 1.0));
+        const suggestedMax = maxY + pad * 1.15;
+
+        const maxVol = Math.max(...candles.map((c) => c.volume || 0), 1);
+
+        const s1 = activeData.supportLevels?.[0]?.price ?? activeData.latestPrice * 0.965;
+        const s2 = activeData.supportLevels?.[1]?.price ?? activeData.latestPrice * 0.92;
+        const r1 = activeData.resistanceLevels?.[0]?.price ?? activeData.latestPrice * 1.15;
+        const r2 = activeData.resistanceLevels?.[1]?.price ?? activeData.latestPrice * 1.35;
+
+        const candlestickPlugin = {
+          id: 'piCandlestickPlugin',
+          beforeDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            if (!chartArea || !scales?.x || !scales?.y) return;
+            const yScale = scales.y;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(chartArea.left, chartArea.top, chartArea.width, chartArea.height);
+            ctx.clip();
+
+            // 1. Shaded Buy-In & Sell-Out Zones
+            if (indicators.zones) {
+              const buyTop = yScale.getPixelForValue(s1);
+              const buyBot = yScale.getPixelForValue(s2);
+              if (buyBot >= chartArea.top && buyTop <= chartArea.bottom) {
+                const top = Math.max(chartArea.top, Math.min(buyTop, buyBot));
+                const bot = Math.min(chartArea.bottom, Math.max(buyTop, buyBot));
+                ctx.fillStyle = 'rgba(34, 197, 94, 0.11)';
+                ctx.fillRect(chartArea.left, top, chartArea.width, Math.max(4, bot - top));
+                ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(chartArea.left, top);
+                ctx.lineTo(chartArea.right, top);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+                ctx.fillStyle = '#4ade80';
+                ctx.textAlign = 'left';
+                ctx.fillText(`BUY-IN ZONE (${fmtPrice(s2)}–${fmtPrice(s1)})`, chartArea.left + 6, top - 4 > chartArea.top + 10 ? top - 4 : top + 11);
+              }
+
+              const sellTop = yScale.getPixelForValue(r2);
+              const sellBot = yScale.getPixelForValue(r1);
+              if (sellBot >= chartArea.top && sellTop <= chartArea.bottom) {
+                const top = Math.max(chartArea.top, Math.min(sellTop, sellBot));
+                const bot = Math.min(chartArea.bottom, Math.max(sellTop, sellBot));
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
+                ctx.fillRect(chartArea.left, top, chartArea.width, Math.max(4, bot - top));
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(chartArea.left, bot);
+                ctx.lineTo(chartArea.right, bot);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+                ctx.fillStyle = '#fbbf24';
+                ctx.textAlign = 'left';
+                ctx.fillText(`SELL-OUT ZONE (${fmtPrice(r1)}–${fmtPrice(r2)})`, chartArea.left + 6, bot + 12 < chartArea.bottom ? bot + 12 : bot - 4);
+              }
+            }
+
+            // 2. Volume Histogram (bottom 18% of chart)
+            const xScale = scales.x;
+            const slotW = chartArea.width / Math.max(candles.length, 1);
+            const barW = Math.max(2, Math.min(12, slotW * 0.62));
+
+            if (indicators.volume && maxVol > 0) {
+              const maxVolH = chartArea.height * 0.17;
+              for (let i = 0; i < candles.length; i++) {
+                const c = candles[i];
+                const x = xScale.getPixelForValue(i);
+                const h = ((c.volume || 0) / maxVol) * maxVolH;
+                if (h <= 0.5) continue;
+                ctx.fillStyle = c.close >= c.open ? 'rgba(34, 197, 94, 0.24)' : 'rgba(239, 68, 68, 0.24)';
+                ctx.fillRect(x - barW / 2, chartArea.bottom - h, barW, h);
+              }
+            }
+
+            // 3. OHLC Candlesticks
+            for (let i = 0; i < candles.length; i++) {
+              const c = candles[i];
+              const x = xScale.getPixelForValue(i);
+              const yOpen = yScale.getPixelForValue(c.open);
+              const yClose = yScale.getPixelForValue(c.close);
+              const yHigh = yScale.getPixelForValue(c.high);
+              const yLow = yScale.getPixelForValue(c.low);
+              const isUp = c.close >= c.open;
+              const color = isUp ? '#22c55e' : '#ef4444';
+
+              // Wick
+              ctx.strokeStyle = color;
+              ctx.lineWidth = 1.25;
+              ctx.beginPath();
+              ctx.moveTo(x, yHigh);
+              ctx.lineTo(x, yLow);
+              ctx.stroke();
+
+              // Body
+              const top = Math.min(yOpen, yClose);
+              const height = Math.max(1.5, Math.abs(yClose - yOpen));
+              ctx.fillStyle = color;
+              ctx.fillRect(x - barW / 2, top, barW, height);
+            }
+
+            ctx.restore();
+          },
+          afterDatasetsDraw(chart) {
+            if (!indicators.signals) return;
+            const { ctx, chartArea, scales } = chart;
+            if (!chartArea || !scales?.x || !scales?.y) return;
+            const xScale = scales.x;
+            const yScale = scales.y;
+
+            ctx.save();
+            ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.textAlign = 'center';
+
+            for (let i = 0; i < signals.length; i++) {
+              const sig = signals[i];
+              if (!sig) continue;
+              const c = candles[i];
+              const x = xScale.getPixelForValue(i);
+
+              if (sig.type === 'BUY') {
+                const y = Math.min(chartArea.bottom - 14, yScale.getPixelForValue(c.low) + 8);
+                // Green upward triangle
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.moveTo(x, y - 5);
+                ctx.lineTo(x - 5, y + 3);
+                ctx.lineTo(x + 5, y + 3);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#86efac';
+                ctx.textBaseline = 'top';
+                ctx.fillText('BUY', x, y + 4);
+              } else {
+                const y = Math.max(chartArea.top + 14, yScale.getPixelForValue(c.high) - 8);
+                // Red downward triangle
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(x, y + 5);
+                ctx.lineTo(x - 5, y - 3);
+                ctx.lineTo(x + 5, y - 3);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#fca5a5';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText('SELL', x, y - 4);
+              }
+            }
+
+            ctx.restore();
+          },
+        };
+
+        const datasets = [
+          // Invisible close tracker to power smooth Chart.js hover tooltips on every candle
+          {
+            label: 'Candle OHLC',
+            data: candles.map((c) => c.close),
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointHoverBackgroundColor: '#22d3ee',
+            borderWidth: 0,
+          },
+        ];
+
+        if (indicators.ema921) {
+          datasets.push(
+            {
+              label: 'EMA 9',
+              data: ema9,
+              borderColor: '#f59e0b',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              tension: 0.15,
+            },
+            {
+              label: 'EMA 21',
+              data: ema21,
+              borderColor: '#a855f7',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              tension: 0.15,
+            }
+          );
+        }
+
+        if (indicators.ema50) {
+          datasets.push({
+            label: 'EMA 50',
+            data: ema50,
+            borderColor: '#38bdf8',
+            borderWidth: 1.7,
+            pointRadius: 0,
+            tension: 0.15,
+          });
+        }
+
+        if (indicators.bb) {
+          datasets.push(
+            {
+              label: 'BB Upper',
+              data: bbUpper,
+              borderColor: 'rgba(148, 163, 184, 0.65)',
+              borderDash: [4, 4],
+              borderWidth: 1.2,
+              pointRadius: 0,
+              fill: false,
+            },
+            {
+              label: 'BB Lower',
+              data: bbLower,
+              borderColor: 'rgba(148, 163, 184, 0.65)',
+              backgroundColor: 'rgba(148, 163, 184, 0.06)',
+              borderDash: [4, 4],
+              borderWidth: 1.2,
+              pointRadius: 0,
+              fill: '-1',
+            }
+          );
+        }
+
+        if (candleChartInstance) {
+          candleChartInstance.destroy();
+          candleChartInstance = null;
+        }
+
+        const ctx = el('piCandleChart').getContext('2d');
+        candleChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+            animation: { duration: 180 },
+            interaction: { mode: 'index', intersect: false },
+            layout: { padding: { top: 14, right: 8, bottom: 2, left: 4 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
+                borderColor: '#334155',
+                borderWidth: 1,
+                titleColor: '#f8fafc',
+                bodyColor: '#e2e8f0',
+                padding: 10,
+                callbacks: {
+                  title(items) {
+                    if (!items.length) return '';
+                    const idx = items[0].dataIndex;
+                    const sig = indicators.signals ? signals[idx] : null;
+                    return sig ? `${labels[idx]}  [${sig.type}: ${sig.reason}]` : labels[idx];
+                  },
+                  label(item) {
+                    const idx = item.dataIndex;
+                    if (item.datasetIndex === 0) {
+                      const c = candles[idx];
+                      const chg = c.open > 0 ? ((c.close - c.open) / c.open) * 100 : 0;
+                      const lines = [
+                        ` O: ${fmtPrice(c.open)}  H: ${fmtPrice(c.high)}`,
+                        ` L: ${fmtPrice(c.low)}  C: ${fmtPrice(c.close)} (${fmtPct(chg)})`,
+                      ];
+                      if (indicators.volume && c.volume) {
+                        lines.push(` Vol: ${Number(c.volume).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
+                      }
+                      if (rsiSlice[idx] !== null) {
+                        lines.push(` RSI-14: ${rsiSlice[idx].toFixed(2)}`);
+                      }
+                      return lines;
+                    }
+                    const val = item.parsed?.y;
+                    if (val === null || val === undefined) return null;
+                    return ` ${item.dataset.label}: ${fmtPrice(val)}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(30, 41, 59, 0.45)' },
+                ticks: {
+                  color: '#94a3b8',
+                  maxRotation: 0,
+                  autoSkip: true,
+                  maxTicksLimit: 9,
+                  font: { size: 11, family: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
+                },
+              },
+              y: {
+                position: 'right',
+                min: suggestedMin,
+                max: suggestedMax,
+                grid: { color: 'rgba(30, 41, 59, 0.45)' },
+                ticks: {
+                  color: '#94a3b8',
+                  font: { size: 11, family: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
+                  callback: (v) => `$${Number(v).toFixed(4)}`,
+                },
+              },
+            },
+          },
+          plugins: [candlestickPlugin],
+        });
+
+        renderRsiChart(labels, rsiSlice);
+      }
+
+      function renderRsiChart(labels, rsiSlice) {
+        const wrap = el('rsiWrap');
+        if (!indicators.rsiPane) {
+          wrap.className = 'rsi-wrap';
+          if (rsiChartInstance) {
+            rsiChartInstance.destroy();
+            rsiChartInstance = null;
+          }
+          return;
+        }
+
+        wrap.className = 'rsi-wrap visible';
+        if (rsiChartInstance) {
+          rsiChartInstance.destroy();
+          rsiChartInstance = null;
+        }
+
+        const rsiBandsPlugin = {
+          id: 'rsiBandsPlugin',
+          beforeDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            if (!chartArea || !scales?.y) return;
+            const y70 = scales.y.getPixelForValue(70);
+            const y30 = scales.y.getPixelForValue(30);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(chartArea.left, y70);
+            ctx.lineTo(chartArea.right, y70);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(34, 197, 94, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(chartArea.left, y30);
+            ctx.lineTo(chartArea.right, y30);
+            ctx.stroke();
+            ctx.restore();
+          },
+        };
+
+        const ctx = el('piRsiChart').getContext('2d');
+        rsiChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'RSI (14)',
+                data: rsiSlice,
+                borderColor: '#a855f7',
+                backgroundColor: 'rgba(168, 85, 247, 0.12)',
+                borderWidth: 1.7,
+                pointRadius: 0,
+                tension: 0.2,
+                fill: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+            animation: { duration: 150 },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
+                borderColor: '#334155',
+                borderWidth: 1,
+                callbacks: {
+                  label: (item) => ` RSI-14: ${Number(item.parsed.y).toFixed(2)}`,
+                },
+              },
+            },
+            scales: {
+              x: { display: false },
+              y: {
+                position: 'right',
+                min: 0,
+                max: 100,
+                ticks: {
+                  stepSize: 30,
+                  color: '#94a3b8',
+                  font: { size: 10, family: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
+                },
+                grid: { color: 'rgba(30, 41, 59, 0.35)' },
+              },
+            },
+          },
+          plugins: [rsiBandsPlugin],
+        });
+      }
+
       function renderAll() {
         if (!activeData) return;
         renderKpis();
         renderChart();
+        renderCandleSection();
         renderBrief();
       }
 
@@ -1211,10 +2045,10 @@
         renderAll();
       }
 
-      // Wire UI Events
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
+      // Wire UI Events — Forecast Timeframe Tabs
+      document.querySelectorAll('.tab-btn[data-tf]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach((b) => {
+          document.querySelectorAll('.tab-btn[data-tf]').forEach((b) => {
             b.classList.remove('active');
             b.setAttribute('aria-selected', 'false');
           });
@@ -1222,6 +2056,27 @@
           btn.setAttribute('aria-selected', 'true');
           activeTf = btn.dataset.tf;
           renderAll();
+        });
+      });
+
+      // Candlestick Range Tabs
+      document.querySelectorAll('.candle-range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.candle-range-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          candleRange = Number(btn.dataset.range) || 60;
+          renderCandleSection();
+        });
+      });
+
+      // Toggleable Indicator Chips
+      document.querySelectorAll('.ind-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.dataset.ind;
+          if (!(key in indicators)) return;
+          indicators[key] = !indicators[key];
+          chip.classList.toggle('active', indicators[key]);
+          renderCandleSection();
         });
       });
 
@@ -1242,6 +2097,14 @@
         if (chartInstance) {
           chartInstance.destroy();
           chartInstance = null;
+        }
+        if (candleChartInstance) {
+          candleChartInstance.destroy();
+          candleChartInstance = null;
+        }
+        if (rsiChartInstance) {
+          rsiChartInstance.destroy();
+          rsiChartInstance = null;
         }
       });
 
