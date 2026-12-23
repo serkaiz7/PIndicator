@@ -1,17 +1,17 @@
 {
   "symbol": "PI/USDT",
-  "lastUpdatedUtc": "2026-12-22T05:57:52.460Z",
+  "lastUpdatedUtc": "2026-12-23T05:19:37.427Z",
   "dataSource": "okx",
-  "latestDate": "2026-12-22",
-  "latestPrice": 0.0513,
-  "change24hPct": -1.48,
-  "high24h": 0.0528,
-  "low24h": 0.0507,
-  "volume24h": 918955.64,
-  "rsi14": 45.79,
+  "latestDate": "2026-12-23",
+  "latestPrice": 0.0525,
+  "change24hPct": 1.74,
+  "high24h": 0.0532,
+  "low24h": 0.0508,
+  "volume24h": 958755.04,
+  "rsi14": 48.15,
   "rsiStatus": "Neutral",
-  "ema50": 0.0578,
-  "ema200": 0.0702,
+  "ema50": 0.0576,
+  "ema200": 0.0697,
   "ema200Partial": true,
   "candlesAnalyzed": 101,
   "trendBias": "Bearish Below EMA50 & EMA200",
@@ -43,27 +43,27 @@
   "traderBriefs": {
     "days": {
       "headline": "7-Day Short-Term Structure: Bearish Below EMA50 & EMA200",
-      "summary": "PI/USDT is trading at $0.0513 with 14D RSI at 45.79 (Neutral). Immediate demand sits between $0.0473 and $0.0501, while overhead supply caps initial rebounds near $0.0595.",
-      "bullishCase": "Support at $0.0501 holds and short-term momentum triggers a relief rally toward $0.0603 (testing R1 zone).",
-      "baseCase": "Range-bound compression between $0.0501 and $0.0595 as volatility cools near $0.0515.",
+      "summary": "PI/USDT is trading at $0.0525 with 14D RSI at 48.15 (Neutral). Immediate demand sits between $0.0473 and $0.0501, while overhead supply caps initial rebounds near $0.0595.",
+      "bullishCase": "Support at $0.0501 holds and short-term momentum triggers a relief rally toward $0.0607 (testing R1 zone).",
+      "baseCase": "Range-bound compression between $0.0501 and $0.0595 as volatility cools near $0.0526.",
       "bearishCase": "Daily close below $0.0473 invalidates the base and opens liquidity discovery down to $0.0440.",
       "keyInvalidation": "Bullish thesis weakens on a confirmed daily close below $0.0473."
     },
     "weeks": {
       "headline": "4-Week Swing Outlook: Mean Reversion vs. Breakdown",
-      "summary": "Price relative to the 50D EMA ($0.0578) defines medium-term trend control. Reclaiming $0.0595 on rising volume shifts structure from defensive accumulation to swing expansion.",
+      "summary": "Price relative to the 50D EMA ($0.0576) defines medium-term trend control. Reclaiming $0.0595 on rising volume shifts structure from defensive accumulation to swing expansion.",
       "bullishCase": "Sustained bid above $0.0595 unlocks a 4-week rotation toward $0.0694 near the $0.0667 mid-range resistance.",
-      "baseCase": "Sideways base-building around $0.0534 as the 50D EMA flattens and absorbs supply.",
-      "bearishCase": "Rejection under $0.0578 and loss of $0.0473 extends the markdown cycle toward $0.0369.",
+      "baseCase": "Sideways base-building around $0.0544 as the 50D EMA flattens and absorbs supply.",
+      "bearishCase": "Rejection under $0.0576 and loss of $0.0473 extends the markdown cycle toward $0.0378.",
       "keyInvalidation": "Swing bearish pressure eases only after a weekly close back above $0.0595."
     },
     "months": {
       "headline": "6M / 1Y Macro Hypothesis: Structural Regime Trajectory",
-      "summary": "Longer-horizon positioning tracks whether PI/USDT can reclaim both the 50D EMA ($0.0578) and 200D EMA proxy ($0.0702). 6-month scenario band spans $0.0390–$0.0778, expanding to $0.0318–$0.0949 at 1Y.",
-      "bullishCase": "Macro accumulation completes and momentum clears $0.0667, targeting $0.0778 (6M) and $0.0949 (1Y) near the $0.0807 swing zone.",
-      "baseCase": "Gradual multi-quarter mean reversion toward $0.0574 (6M) and $0.0605 (1Y) with periodic range rotations.",
-      "bearishCase": "Prolonged macro risk-off and breakdown below $0.0473 suppresses price toward $0.0390 (6M) and $0.0318 (1Y).",
-      "keyInvalidation": "Macro trend reversal requires sustained acceptance above $0.0702 and $0.0667."
+      "summary": "Longer-horizon positioning tracks whether PI/USDT can reclaim both the 50D EMA ($0.0576) and 200D EMA proxy ($0.0697). 6-month scenario band spans $0.0399–$0.0796, expanding to $0.0325–$0.0971 at 1Y.",
+      "bullishCase": "Macro accumulation completes and momentum clears $0.0667, targeting $0.0796 (6M) and $0.0971 (1Y) near the $0.0807 swing zone.",
+      "baseCase": "Gradual multi-quarter mean reversion toward $0.0586 (6M) and $0.0617 (1Y) with periodic range rotations.",
+      "bearishCase": "Prolonged macro risk-off and breakdown below $0.0473 suppresses price toward $0.0399 (6M) and $0.0325 (1Y).",
+      "keyInvalidation": "Macro trend reversal requires sustained acceptance above $0.0697 and $0.0667."
     }
   },
   "timeframes": {
@@ -71,10 +71,6 @@
       "label": "Days (7D)",
       "horizon": "7 Days",
       "historical": [
-        {
-          "date": "2026-12-02",
-          "price": 0.0503
-        },
         {
           "date": "2026-12-03",
           "price": 0.0497
@@ -149,106 +145,110 @@
         },
         {
           "date": "2026-12-21",
-          "price": 0.0513
+          "price": 0.0517
         },
         {
           "date": "2026-12-22",
-          "price": 0.0513
+          "price": 0.0525
+        },
+        {
+          "date": "2026-12-23",
+          "price": 0.0525
         }
       ],
       "bullish": [
         {
-          "date": "2026-12-23",
-          "price": 0.0531
-        },
-        {
           "date": "2026-12-24",
-          "price": 0.0546
+          "price": 0.0542
         },
         {
           "date": "2026-12-25",
-          "price": 0.056
+          "price": 0.0555
         },
         {
           "date": "2026-12-26",
-          "price": 0.0572
+          "price": 0.0568
         },
         {
           "date": "2026-12-27",
-          "price": 0.0583
+          "price": 0.0579
         },
         {
           "date": "2026-12-28",
-          "price": 0.0594
+          "price": 0.0589
         },
         {
           "date": "2026-12-29",
-          "price": 0.0603
+          "price": 0.0598
+        },
+        {
+          "date": "2026-12-30",
+          "price": 0.0607
         }
       ],
       "base": [
         {
-          "date": "2026-12-23",
-          "price": 0.0515
-        },
-        {
           "date": "2026-12-24",
-          "price": 0.0516
+          "price": 0.0527
         },
         {
           "date": "2026-12-25",
-          "price": 0.0517
+          "price": 0.0528
         },
         {
           "date": "2026-12-26",
-          "price": 0.0517
+          "price": 0.0529
         },
         {
           "date": "2026-12-27",
-          "price": 0.0517
+          "price": 0.0529
         },
         {
           "date": "2026-12-28",
-          "price": 0.0516
+          "price": 0.0528
         },
         {
           "date": "2026-12-29",
-          "price": 0.0515
+          "price": 0.0528
+        },
+        {
+          "date": "2026-12-30",
+          "price": 0.0526
         }
       ],
       "bearish": [
         {
-          "date": "2026-12-23",
-          "price": 0.0499
-        },
-        {
           "date": "2026-12-24",
-          "price": 0.0488
+          "price": 0.0509
         },
         {
           "date": "2026-12-25",
-          "price": 0.0476
+          "price": 0.0496
         },
         {
           "date": "2026-12-26",
-          "price": 0.0466
+          "price": 0.0483
         },
         {
           "date": "2026-12-27",
-          "price": 0.0457
+          "price": 0.0471
         },
         {
           "date": "2026-12-28",
-          "price": 0.0448
+          "price": 0.046
         },
         {
           "date": "2026-12-29",
+          "price": 0.045
+        },
+        {
+          "date": "2026-12-30",
           "price": 0.044
         }
       ],
       "targetRange": {
         "low": 0.044,
-        "high": 0.0603
+        "high": 0.0607
       }
     },
     "weeks": {
@@ -256,110 +256,110 @@
       "horizon": "4 Weeks",
       "historical": [
         {
-          "date": "2026-10-06",
-          "price": 0.0828
+          "date": "2026-10-07",
+          "price": 0.0784
         },
         {
-          "date": "2026-10-13",
-          "price": 0.0791
+          "date": "2026-10-14",
+          "price": 0.0796
         },
         {
-          "date": "2026-10-20",
-          "price": 0.0806
+          "date": "2026-10-21",
+          "price": 0.0783
         },
         {
-          "date": "2026-10-27",
-          "price": 0.0764
+          "date": "2026-10-28",
+          "price": 0.0798
         },
         {
-          "date": "2026-11-03",
-          "price": 0.0766
+          "date": "2026-11-04",
+          "price": 0.0745
         },
         {
-          "date": "2026-11-10",
-          "price": 0.0716
+          "date": "2026-11-11",
+          "price": 0.0698
         },
         {
-          "date": "2026-11-17",
-          "price": 0.0571
+          "date": "2026-11-18",
+          "price": 0.0557
         },
         {
-          "date": "2026-11-24",
-          "price": 0.0534
+          "date": "2026-11-25",
+          "price": 0.0542
         },
         {
-          "date": "2026-12-01",
-          "price": 0.0482
+          "date": "2026-12-02",
+          "price": 0.0503
         },
         {
-          "date": "2026-12-08",
-          "price": 0.0497
+          "date": "2026-12-09",
+          "price": 0.0488
         },
         {
-          "date": "2026-12-15",
-          "price": 0.0507
+          "date": "2026-12-16",
+          "price": 0.0521
         },
         {
-          "date": "2026-12-22",
-          "price": 0.0513
+          "date": "2026-12-23",
+          "price": 0.0525
         }
       ],
       "bullish": [
         {
-          "date": "2026-12-29",
-          "price": 0.057
+          "date": "2026-12-30",
+          "price": 0.0579
         },
         {
-          "date": "2027-01-05",
-          "price": 0.0618
+          "date": "2027-01-06",
+          "price": 0.0623
         },
         {
-          "date": "2027-01-12",
-          "price": 0.0658
+          "date": "2027-01-13",
+          "price": 0.0661
         },
         {
-          "date": "2027-01-19",
+          "date": "2027-01-20",
           "price": 0.0694
         }
       ],
       "base": [
         {
-          "date": "2026-12-29",
-          "price": 0.0522
-        },
-        {
-          "date": "2027-01-05",
-          "price": 0.0529
-        },
-        {
-          "date": "2027-01-12",
-          "price": 0.0533
-        },
-        {
-          "date": "2027-01-19",
+          "date": "2026-12-30",
           "price": 0.0534
+        },
+        {
+          "date": "2027-01-06",
+          "price": 0.0541
+        },
+        {
+          "date": "2027-01-13",
+          "price": 0.0544
+        },
+        {
+          "date": "2027-01-20",
+          "price": 0.0544
         }
       ],
       "bearish": [
         {
-          "date": "2026-12-29",
-          "price": 0.047
+          "date": "2026-12-30",
+          "price": 0.0481
         },
         {
-          "date": "2027-01-05",
-          "price": 0.0432
+          "date": "2027-01-06",
+          "price": 0.0443
         },
         {
-          "date": "2027-01-12",
-          "price": 0.0399
+          "date": "2027-01-13",
+          "price": 0.0409
         },
         {
-          "date": "2027-01-19",
-          "price": 0.0369
+          "date": "2027-01-20",
+          "price": 0.0378
         }
       ],
       "targetRange": {
-        "low": 0.0369,
+        "low": 0.0378,
         "high": 0.0694
       }
     },
@@ -380,187 +380,179 @@
           "price": 0.0484
         },
         {
-          "date": "2026-12-22",
-          "price": 0.0513
+          "date": "2026-12-23",
+          "price": 0.0525
         }
       ],
       "bullish": [
         {
-          "date": "2027-01-22",
-          "price": 0.0572
+          "date": "2027-01-23",
+          "price": 0.0585
         },
         {
-          "date": "2027-02-22",
-          "price": 0.062
+          "date": "2027-02-23",
+          "price": 0.0634
         },
         {
-          "date": "2027-03-22",
-          "price": 0.0664
+          "date": "2027-03-23",
+          "price": 0.0679
         },
         {
-          "date": "2027-04-22",
-          "price": 0.0704
+          "date": "2027-04-23",
+          "price": 0.0721
         },
         {
-          "date": "2027-05-22",
-          "price": 0.0742
+          "date": "2027-05-23",
+          "price": 0.076
         },
         {
-          "date": "2027-06-22",
-          "price": 0.0778
+          "date": "2027-06-23",
+          "price": 0.0796
         },
         {
-          "date": "2027-07-22",
-          "price": 0.0811
+          "date": "2027-07-23",
+          "price": 0.083
         },
         {
-          "date": "2027-08-22",
-          "price": 0.0842
+          "date": "2027-08-23",
+          "price": 0.0862
         },
         {
-          "date": "2027-09-22",
-          "price": 0.0871
+          "date": "2027-09-23",
+          "price": 0.0891
         },
         {
-          "date": "2027-10-22",
-          "price": 0.0898
+          "date": "2027-10-23",
+          "price": 0.0919
         },
         {
-          "date": "2027-11-22",
-          "price": 0.0924
+          "date": "2027-11-23",
+          "price": 0.0946
         },
         {
-          "date": "2027-12-22",
-          "price": 0.0949
+          "date": "2027-12-23",
+          "price": 0.0971
         }
       ],
       "base": [
         {
-          "date": "2027-01-22",
-          "price": 0.0525
+          "date": "2027-01-23",
+          "price": 0.0537
         },
         {
-          "date": "2027-02-22",
-          "price": 0.0536
+          "date": "2027-02-23",
+          "price": 0.0548
         },
         {
-          "date": "2027-03-22",
-          "price": 0.0547
+          "date": "2027-03-23",
+          "price": 0.0559
         },
         {
-          "date": "2027-04-22",
-          "price": 0.0557
+          "date": "2027-04-23",
+          "price": 0.0569
         },
         {
-          "date": "2027-05-22",
-          "price": 0.0566
+          "date": "2027-05-23",
+          "price": 0.0578
         },
         {
-          "date": "2027-06-22",
-          "price": 0.0574
+          "date": "2027-06-23",
+          "price": 0.0586
         },
         {
-          "date": "2027-07-22",
-          "price": 0.0581
+          "date": "2027-07-23",
+          "price": 0.0593
         },
         {
-          "date": "2027-08-22",
-          "price": 0.0587
+          "date": "2027-08-23",
+          "price": 0.0599
         },
         {
-          "date": "2027-09-22",
-          "price": 0.0592
+          "date": "2027-09-23",
+          "price": 0.0604
         },
         {
-          "date": "2027-10-22",
-          "price": 0.0597
+          "date": "2027-10-23",
+          "price": 0.0609
         },
         {
-          "date": "2027-11-22",
-          "price": 0.0601
+          "date": "2027-11-23",
+          "price": 0.0613
         },
         {
-          "date": "2027-12-22",
-          "price": 0.0605
+          "date": "2027-12-23",
+          "price": 0.0617
         }
       ],
       "bearish": [
         {
-          "date": "2027-01-22",
-          "price": 0.0484
+          "date": "2027-01-23",
+          "price": 0.0496
         },
         {
-          "date": "2027-02-22",
-          "price": 0.0462
+          "date": "2027-02-23",
+          "price": 0.0473
         },
         {
-          "date": "2027-03-22",
-          "price": 0.0441
+          "date": "2027-03-23",
+          "price": 0.0452
         },
         {
-          "date": "2027-04-22",
-          "price": 0.0423
+          "date": "2027-04-23",
+          "price": 0.0433
         },
         {
-          "date": "2027-05-22",
-          "price": 0.0406
+          "date": "2027-05-23",
+          "price": 0.0415
         },
         {
-          "date": "2027-06-22",
-          "price": 0.039
+          "date": "2027-06-23",
+          "price": 0.0399
         },
         {
-          "date": "2027-07-22",
-          "price": 0.0375
+          "date": "2027-07-23",
+          "price": 0.0384
         },
         {
-          "date": "2027-08-22",
-          "price": 0.0362
+          "date": "2027-08-23",
+          "price": 0.0371
         },
         {
-          "date": "2027-09-22",
-          "price": 0.035
+          "date": "2027-09-23",
+          "price": 0.0358
         },
         {
-          "date": "2027-10-22",
-          "price": 0.0339
+          "date": "2027-10-23",
+          "price": 0.0347
         },
         {
-          "date": "2027-11-22",
-          "price": 0.0328
+          "date": "2027-11-23",
+          "price": 0.0336
         },
         {
-          "date": "2027-12-22",
-          "price": 0.0318
+          "date": "2027-12-23",
+          "price": 0.0325
         }
       ],
       "milestone6m": {
-        "date": "2027-06-22",
-        "bullish": 0.0778,
-        "base": 0.0574,
-        "bearish": 0.039
+        "date": "2027-06-23",
+        "bullish": 0.0796,
+        "base": 0.0586,
+        "bearish": 0.0399
       },
       "milestone1y": {
-        "date": "2027-12-22",
-        "bullish": 0.0949,
-        "base": 0.0605,
-        "bearish": 0.0318
+        "date": "2027-12-23",
+        "bullish": 0.0971,
+        "base": 0.0617,
+        "bearish": 0.0325
       },
       "targetRange": {
-        "low": 0.0318,
-        "high": 0.0949
+        "low": 0.0325,
+        "high": 0.0971
       }
     }
   },
   "historicalCandles": [
-    {
-      "date": "2026-09-13",
-      "open": 0.0975,
-      "high": 0.0985,
-      "low": 0.0963,
-      "close": 0.0975,
-      "volume": 16088716.3
-    },
     {
       "date": "2026-09-14",
       "open": 0.0975,
@@ -1350,16 +1342,24 @@
       "open": 0.0518,
       "high": 0.0522,
       "low": 0.0507,
-      "close": 0.0513,
-      "volume": 10419418.67
+      "close": 0.0517,
+      "volume": 17749377.61
     },
     {
       "date": "2026-12-22",
-      "open": 0.0513,
-      "high": 0.0528,
-      "low": 0.0507,
-      "close": 0.0513,
-      "volume": 918955.64
+      "open": 0.0518,
+      "high": 0.0532,
+      "low": 0.0514,
+      "close": 0.0525,
+      "volume": 10390534.58
+    },
+    {
+      "date": "2026-12-23",
+      "open": 0.0525,
+      "high": 0.0532,
+      "low": 0.0508,
+      "close": 0.0525,
+      "volume": 958755.04
     }
   ]
 }
